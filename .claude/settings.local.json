@@ -1,0 +1,33 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(docker compose:*)",
+      "Bash(docker exec:*)",
+      "Bash(python3 -m json.tool)",
+      "Bash(python3 -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\('name:', d.get\\('name'\\)\\); print\\('url:', d.get\\('url'\\)\\); print\\('user:', d.get\\('user'\\)\\)\")",
+      "Bash(docker rm:*)",
+      "Bash(docker volume:*)",
+      "Bash(curl -s http://localhost:5678/api/v1/workflows)",
+      "Bash(curl -s -X POST http://localhost:5678/rest/login -H 'Content-Type: application/json' -d '{\"emailOrUsername\":\"admin\",\"password\":\"admin\"}')",
+      "Bash(curl -s http://localhost:5678/rest/settings)",
+      "Bash(curl -s -X POST http://localhost:5678/rest/login -H 'Content-Type: application/json' -d '{\"emailOrLdapLoginId\":\"admin@example.com\",\"password\":\"admin\"}')",
+      "Bash(curl -s -c /tmp/n8n_cookie.txt -X POST http://localhost:5678/rest/login -H 'Content-Type: application/json' -d '{\"emailOrLdapLoginId\":\"parkjiho830@gmail.com\",\"password\":\"qwer1234\"}')",
+      "Bash(curl -s -b /tmp/n8n_cookie.txt -X DELETE http://localhost:5678/rest/credentials/noHURAUVInnBLcvr)",
+      "Bash(curl -s -b /tmp/n8n_cookie.txt -X POST http://localhost:5678/rest/credentials -H 'Content-Type: application/json' -d '{:*)",
+      "Bash(curl -s -b /tmp/n8n_cookie.txt -X POST http://localhost:5678/rest/workflows -H 'Content-Type: application/json' -d '{:*)",
+      "Bash(curl -s -b /tmp/n8n_cookie.txt -X PATCH http://localhost:5678/rest/workflows/7UEq4kdoAKVlSkm4 -H 'Content-Type: application/json' -d '{\"active\": true}')",
+      "Bash(curl -s -b /tmp/n8n_cookie.txt -X POST http://localhost:5678/rest/workflows/7UEq4kdoAKVlSkm4/activate -H 'Content-Type: application/json')",
+      "Bash(curl -s -b /tmp/n8n_cookie.txt http://localhost:5678/rest/workflows/7UEq4kdoAKVlSkm4)",
+      "Bash(curl -s -b /tmp/n8n_cookie.txt -X PATCH http://localhost:5678/rest/workflows/7UEq4kdoAKVlSkm4 -H 'Content-Type: application/json' -d '{\"active\": true, \"versionId\": \"0ff9506d-9acf-40d6-ae37-e8d440bde7e8\"}')",
+      "Bash(curl -s -b /tmp/n8n_cookie.txt -X PATCH http://localhost:5678/rest/credentials/WC3CL6MwkZVkUtKC -H 'Content-Type: application/json' -d '{:*)",
+      "Bash(curl -s -b /tmp/n8n_cookie.txt -X POST http://localhost:5678/rest/credentials/test -H 'Content-Type: application/json' -d '{:*)",
+      "Bash(gh --version)",
+      "Bash(git --version)",
+      "Bash(curl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg)",
+      "Bash(sudo dd:*)",
+      "Bash(dpkg --print-architecture)",
+      "Bash(echo \"deb [arch=$\\(dpkg --print-architecture\\) signed-by=/usr/share/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main\")",
+      "Bash(sudo -S apt update -qq)"
+    ]
+  }
+}

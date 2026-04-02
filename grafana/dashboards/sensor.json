@@ -1,0 +1,115 @@
+{
+  "title": "Sensor Dashboard",
+  "uid": "sensor-dashboard",
+  "schemaVersion": 36,
+  "version": 1,
+  "refresh": "5s",
+  "time": { "from": "now-5m", "to": "now" },
+  "panels": [
+    {
+      "id": 1,
+      "title": "실시간 온도 (Gauge)",
+      "type": "gauge",
+      "gridPos": { "x": 0, "y": 0, "w": 6, "h": 6 },
+      "datasource": { "type": "mysql", "uid": "mysql-sensor" },
+      "options": {
+        "reduceOptions": { "calcs": ["lastNotNull"] },
+        "minVizWidth": 75,
+        "minVizHeight": 75
+      },
+      "fieldConfig": {
+        "defaults": {
+          "min": -10,
+          "max": 100,
+          "unit": "celsius",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "blue", "value": null },
+              { "color": "green", "value": 0 },
+              { "color": "yellow", "value": 60 },
+              { "color": "red", "value": 80 }
+            ]
+          }
+        }
+      },
+      "targets": [
+        {
+          "datasource": { "type": "mysql", "uid": "mysql-sensor" },
+          "rawSql": "SELECT temp FROM sensor ORDER BY id DESC LIMIT 1",
+          "format": "table",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "온도 추이 그래프",
+      "type": "timeseries",
+      "gridPos": { "x": 6, "y": 0, "w": 18, "h": 6 },
+      "datasource": { "type": "mysql", "uid": "mysql-sensor" },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "celsius",
+          "color": { "mode": "palette-classic" },
+          "custom": { "lineWidth": 2, "fillOpacity": 10 },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "green", "value": null },
+              { "color": "red", "value": 80 }
+            ]
+          }
+        }
+      },
+      "options": { "tooltip": { "mode": "single" } },
+      "targets": [
+        {
+          "datasource": { "type": "mysql", "uid": "mysql-sensor" },
+          "rawSql": "SELECT created_at AS time, temp AS value FROM sensor WHERE $__timeFilter(created_at) ORDER BY created_at ASC",
+          "format": "time_series",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "최근 10건 데이터",
+      "type": "table",
+      "gridPos": { "x": 0, "y": 6, "w": 10, "h": 7 },
+      "datasource": { "type": "mysql", "uid": "mysql-sensor" },
+      "options": { "sortBy": [{ "desc": true, "displayName": "id" }] },
+      "targets": [
+        {
+          "datasource": { "type": "mysql", "uid": "mysql-sensor" },
+          "rawSql": "SELECT id, temp, created_at FROM sensor ORDER BY id DESC LIMIT 10",
+          "format": "table",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "통계 (최근 5분)",
+      "type": "stat",
+      "gridPos": { "x": 10, "y": 6, "w": 14, "h": 7 },
+      "datasource": { "type": "mysql", "uid": "mysql-sensor" },
+      "options": {
+        "reduceOptions": { "calcs": ["lastNotNull"] },
+        "orientation": "horizontal",
+        "colorMode": "background"
+      },
+      "fieldConfig": {
+        "defaults": { "unit": "celsius" }
+      },
+      "targets": [
+        {
+          "datasource": { "type": "mysql", "uid": "mysql-sensor" },
+          "rawSql": "SELECT MAX(temp) AS '최고온도', MIN(temp) AS '최저온도', ROUND(AVG(temp),2) AS '평균온도' FROM sensor WHERE created_at >= NOW() - INTERVAL 5 MINUTE",
+          "format": "table",
+          "refId": "A"
+        }
+      ]
+    }
+  ]
+}
